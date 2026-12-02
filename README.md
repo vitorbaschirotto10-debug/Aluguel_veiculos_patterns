@@ -109,43 +109,44 @@ Até logo!
 ## Patterns utilizados
 
 - **Strategy.** `TarifaStrategy` define o contrato de cálculo. `TarifaDiaria` multiplica o valor da diária pelo número de dias. `TarifaSemanal` aplica um desconto de 10% em aluguéis de sete dias ou mais. `TarifaProgressiva` cobra os sete primeiros dias pelo valor cheio e aplica 15% de desconto apenas nos dias excedentes. `TarifaPremium` aplica um acréscimo de 15% para veículos com diária a partir de R$ 140,00. `Aluguel` recebe a estratégia escolhida e delega a ela o cálculo do valor base. Assim, o aluguel pode usar diferentes regras de preço sem concentrar essas regras em uma única classe.
-- **Decorator.** `AluguelComponente` define o contrato de descrição e custo. `AluguelBase` representa o aluguel sem adicionais e fornece a descrição e o custo base. `AdicionalDecorator` mantém uma referência ao componente envolvido. `GpsDecorator` e `SeguroDecorator` acrescentam seus nomes à descrição e somam seus preços ao custo. Isso permite combinar adicionais sem criar uma classe para cada combinação.
-O `ProtecaoTotalDecorator` acrescenta 10% sobre o custo do componente envolvido e adiciona a identificação da Proteção Total à descrição do aluguel.
+- **Decorator.** `AluguelComponente` define o contrato de descrição e custo. `AluguelBase` representa o aluguel sem adicionais e fornece a descrição e o custo base. `AdicionalDecorator` mantém uma referência ao componente envolvido. `GpsDecorator` e `SeguroDecorator` acrescentam seus nomes à descrição e somam seus preços ao custo. Isso permite combinar adicionais sem criar uma classe para cada combinação. O `ProtecaoTotalDecorator` acrescenta 10% sobre o custo acumulado até a sua seleção. A ordem dos adicionais pode alterar o total.
 
 O menu lê suas opções das listas `TARIFAS` e `ADICIONAIS` em `Main`. Para disponibilizar uma implementação nova no console, basta acrescentá-la à lista correspondente.
 
 ## Declaração de IA
 
-Conforme informado pela equipe, cada integrante usou o Claude Code para gerar o código da sua parte e contribuir para a elaboração deste README. O Codex, assistente da OpenAI baseado no GPT-6, implementou o menu de console e redigiu esta versão do README.
+Na Parte 1, a equipe registrou o uso do Claude Code para gerar código e ajudar na documentação. O Codex (GPT-6) foi usado para implementar o menu de console e redigir o README original. Também auxiliou na atualização dos créditos e dos exemplos de execução após o merge do PR #1.
 
-## Contribuição de cada integrante
+## Contribuição de cada integrante (Parte 1)
 
 | Integrante | Nome | Contribuição |
 | --- | --- | --- |
-| 1 | [Nome do integrante 1] | Entidades e Strategy nos pacotes `locadora.modelo` e `locadora.tarifa`. |
-| 2 | [Nome do integrante 2] | Decorator no pacote `locadora.adicional`. |
-| 3 | [Nome do integrante 3] | Menu de console em `locadora.Main` e `README.md`. |
+| 1 | Vitor Baschiroto | Entidades e Strategy nos pacotes `locadora.modelo` e `locadora.tarifa`. |
+| 2 | Pedro Afonso Cardoso Barato | Decorator no pacote `locadora.adicional`. |
+| 3 | Gabriel Matiola Pagnan | Menu de console em `locadora.Main` e `README.md`. |
 
 ## Contribuição de cada integrante (Parte 2)
 
 | Integrante | Nome | Contribuição |
 | --- | --- | --- |
-| 1 | Rafael Pagnan | Strategy: implementação das classes `TarifaProgressiva` e `TarifaPremium` e integração ao menu. |
-| 2 | Filipe Jeremias | Decorator: implementação da classe `ProtecaoTotalDecorator`, adicionando 10% sobre o custo do aluguel e integração ao menu. |
+| 1 | Rafael Pagnan | Strategy: implementação das classes `TarifaProgressiva` e `TarifaPremium`, integração ao menu e atualização do README. |
+| 2 | Filipe Jeremias | Decorator: implementação da classe `ProtecaoTotalDecorator`, integração ao menu e acréscimo de 10% sobre o custo acumulado no momento da seleção. |
 | 3 | Bruno Sabino | Realização dos testes manuais das novas funcionalidades, validação dos cálculos e atualização do README.md. |
 
 ## Testes manuais (Parte 2)
 
-Os testes foram realizados pelo menu de console da aplicação,
-com compilação e execução pelo terminal do VS Code.
+Compile e execute o programa conforme as instruções acima. Em cada cenário, comece no menu principal e digite um valor por vez. Nos testes com veículos cadastrados, inicie uma nova sessão para que o veículo de teste seja a opção 3.
 
-| Funcionalidade | Cenário | Esperado | Obtido | Resultado |
-| --- | --- | --- | --- | --- |
-| Tarifa Progressiva | Fiat Uno, 8 dias | R$ 942,00 | R$ 942,00 | Aprovado |
-| Tarifa Progressiva | Hyundai HB20, 3 dias | R$ 450,00 | R$ 450,00 | Aprovado |
-| Tarifa Premium | Hyundai HB20, 3 dias | R$ 517,50 | R$ 517,50 | Aprovado |
-| Proteção Total | Fiat Uno, 3 dias, tarifa diária | R$ 396,00 | R$ 396,00 | Aprovado |
+| Cenário | Sequência no menu | Total esperado |
+| --- | --- | --- |
+| Progressiva, Fiat Uno, 7 dias | `4 → 1 → 1 → 7 → 3 → 0` | R$ 840,00 |
+| Progressiva, Fiat Uno, 8 dias | `4 → 1 → 1 → 8 → 3 → 0` | R$ 942,00 |
+| Progressiva, Hyundai HB20, 3 dias | `4 → 1 → 2 → 3 → 3 → 0` | R$ 450,00 |
+| Premium, Hyundai HB20, 3 dias | `4 → 1 → 2 → 3 → 4 → 0` | R$ 517,50 |
+| Premium, veículo a R$ 139,99 por dia, 3 dias | `2 → TST1234 → Teste → 139,99 → 4 → 1 → 3 → 3 → 4 → 0` | R$ 419,97 |
+| Premium, veículo a R$ 140,00 por dia, 3 dias | `2 → TST1234 → Teste → 140,00 → 4 → 1 → 3 → 3 → 4 → 0` | R$ 483,00 |
+| Diária, Fiat Uno, 3 dias, só Proteção Total | `4 → 1 → 1 → 3 → 1 → 3 → 0` | R$ 396,00 |
+| Diária, Fiat Uno, 3 dias, GPS primeiro | `4 → 1 → 1 → 3 → 1 → 1 → 2 → 0` | R$ 429,00 |
+| Diária, Fiat Uno, 3 dias, Proteção Total primeiro | `4 → 1 → 1 → 3 → 1 → 3 → 1 → 0` | R$ 426,00 |
 
-Todos os testes realizados apresentaram os resultados
-esperados, confirmando o funcionamento das funcionalidades
-testadas e sua integração com o menu de console.
+Nos dois últimos casos, o aluguel começa em R$ 360,00. Quando o GPS entra primeiro, a Proteção Total aplica 10% sobre R$ 390,00. Na ordem inversa, ela aplica 10% sobre R$ 360,00, e o GPS soma R$ 30,00 ao final.
