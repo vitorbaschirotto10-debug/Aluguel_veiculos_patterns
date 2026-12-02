@@ -2,7 +2,6 @@ package locadora.tarifa;
 
 import locadora.modelo.Veiculo;
 
-// Estratégia concreta: 10% de desconto para aluguéis de 7 dias ou mais.
 public class TarifaSemanal implements TarifaStrategy {
 
     private static final int DIAS_MINIMOS_DESCONTO = 7;
