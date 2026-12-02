@@ -2,7 +2,6 @@ package locadora.modelo;
 
 import locadora.tarifa.TarifaStrategy;
 
-// Contexto do Strategy: delega o cálculo do valor à tarifa escolhida.
 public class Aluguel {
 
     private final Cliente cliente;
