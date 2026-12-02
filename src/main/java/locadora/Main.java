@@ -13,12 +13,11 @@ import locadora.adicional.AluguelBase;
 import locadora.adicional.AluguelComponente;
 import locadora.adicional.GpsDecorator;
 import locadora.adicional.SeguroDecorator;
+import locadora.adicional.ProtecaoTotalDecorator;
 import locadora.modelo.Aluguel;
 import locadora.modelo.Cliente;
 import locadora.modelo.Veiculo;
-import locadora.tarifa.TarifaDiaria;
-import locadora.tarifa.TarifaSemanal;
-import locadora.tarifa.TarifaStrategy;
+import locadora.tarifa.*;
 
 public class Main {
 
@@ -26,11 +25,15 @@ public class Main {
 
     private static final List<TarifaStrategy> TARIFAS = List.of(
             new TarifaDiaria(),
-            new TarifaSemanal());
+            new TarifaSemanal(),
+            new TarifaProgressiva(),
+            new TarifaPremium()
+            );
 
     private static final List<Map.Entry<String, UnaryOperator<AluguelComponente>>> ADICIONAIS = List.of(
             Map.entry("GPS", GpsDecorator::new),
-            Map.entry("Seguro", SeguroDecorator::new));
+            Map.entry("Seguro", SeguroDecorator::new),
+	    Map.entry("Proteção Total", ProtecaoTotalDecorator::new));
 
     private final Scanner scanner;
     private final List<Cliente> clientes = new ArrayList<>(List.of(
