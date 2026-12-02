@@ -2,7 +2,6 @@ package locadora.tarifa;
 
 import locadora.modelo.Veiculo;
 
-// Estratégia concreta: cobra o valor da diária por dia.
 public class TarifaDiaria implements TarifaStrategy {
 
     @Override
